@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trang chủ người dùng</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+.container {
+    display: flex;
+}
+.sidebar {
+    width: 230px;
+    background: #1f3c88;
+    color: #fff;
+    min-height: 100vh;
+}
+.sidebar h2 {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+.sidebar a:hover {
+    background: #162b63;
+}
+.content {
+    flex: 1;
+    padding: 25px;
+}
+.box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+.box h3 {
+    margin-top: 0;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+}
+button {
+    padding: 10px 16px;
+    background: #1f8ef1;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    opacity: 0.9;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+.status-success {
+    color: green;
+    font-weight: bold;
+}
+.status-pending {
+    color: orange;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>USER PANEL</h2>
+        <a href="#" onclick="showSection('home')">🏠 Trang chủ</a>
+        <a href="#" onclick="showSection('tracking')">📦 Theo dõi đơn</a>
+        <a href="#" onclick="showSection('create')">➕ Tạo đơn hàng</a>
+        <a href="#" onclick="showSection('cod')">💰 Đối soát COD</a>
+        <a href="#" onclick="showSection('profile')">👤 Hồ sơ</a>
+        <a href="#">🚪 Đăng xuất</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- HOME -->
+        <div class="box" id="home">
+            <h3>Trang chủ người dùng</h3>
+            <p>Chào mừng bạn đến hệ thống theo dõi & quản lý đơn hàng.</p>
+        </div>
+
+        <!-- TRACKING -->
+        <div class="box" id="tracking" style="display:none">
+            <h3>Theo dõi đơn hàng</h3>
+            <input type="text" placeholder="Nhập mã vận đơn">
+            <button onclick="alert('Đang tra cứu đơn hàng...')">Tra cứu</button>
+        </div>
+
+        <!-- CREATE ORDER -->
+        <div class="box" id="create" style="display:none">
+            <h3>Tạo đơn hàng</h3>
+
+            <label>Tên người nhận</label>
+            <input type="text">
+
+            <label>Số điện thoại</label>
+            <input type="text">
+
+            <label>Địa chỉ giao hàng</label>
+            <input type="text">
+
+            <label>Loại hàng hóa</label>
+            <select>
+                <option>Tài liệu</option>
+                <option>Hàng dễ vỡ</option>
+                <option>Hàng điện tử</option>
+            </select>
+
+            <label>Đính kèm tài liệu</label>
+            <input type="file">
+
+            <button onclick="alert('Tạo đơn thành công!')">Tạo đơn</button>
+        </div>
+
+        <!-- COD -->
+        <div class="box" id="cod" style="display:none">
+            <h3>Đối soát COD</h3>
+            <table>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Tiền COD</th>
+                    <th>Đã thu</th>
+                    <th>Trạng thái</th>
+                </tr>
+                <tr onclick="alert('Xem chi tiết đơn DH001')">
+                    <td>DH001</td>
+                    <td>500,000</td>
+                    <td>500,000</td>
+                    <td class="status-success">Đã đối soát</td>
+                </tr>
+                <tr onclick="alert('Xem chi tiết đơn DH002')">
+                    <td>DH002</td>
+                    <td>300,000</td>
+                    <td>0</td>
+                    <td class="status-pending">Chưa đối soát</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="box" id="profile" style="display:none">
+            <h3>Hồ sơ cá nhân</h3>
+            <input type="text" value="Nguyễn Văn A">
+            <input type="email" value="user@email.com">
+            <button>Lưu thông tin</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showSection(id) {
+    const sections = ['home','tracking','create','cod','profile'];
+    sections.forEach(s => {
+        document.getElementById(s).style.display = 'none';
+    });
+    document.getElementById(id).style.display = 'block';
+}
+</script>
+</body>
+</html>
